@@ -1,0 +1,16 @@
+packages:
+  all:
+    compiler:: [gcc@12.2.0]
+    providers:
+      mpi:: [mpich@4.2.3]
+
+### MPI, Python, MKL
+  mpi:
+    buildable: False
+  openmpi:
+    externals:
+    - spec: mpich@4.2.3%gcc@12.2.0      
+      prefix: /mnt/beegfs/jose.aravequia/ispack-1.9.2/spack/opt/spack/linux-rhel8-zen2/gcc-12.2.0/mpich-4.2.3-bryzizdra3okiwu3vbsxlnk323nrup5s
+      modules:
+      - gcc/12.2.0
+      - mpich/4.2.3 

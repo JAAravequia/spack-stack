@@ -1,0 +1,45 @@
+# spack-stack hash: 811549c
+# spack hash: 1b3e3e5252
+spack:
+  concretizer:
+    unify: when_possible
+  view: false
+  include:
+  - site
+  - common
+  definitions:
+  - compilers: ['%gcc@12.2.0']
+  - packages:
+    - ecmwf-atlas
+    - ecbuild
+    - eckit
+    - fckit
+    - libfabric
+    - parallelio
+    - netcdf-c
+    - netcdf-cxx4
+    - netcdf-fortran
+    - parallel-netcdf
+    - gptl
+    - jedi-cmake
+    - gsl-lite
+    - udunits
+    - nccmp
+    - py-pycodestyle
+  specs:
+  - matrix:
+    - [$packages]
+    - [$compilers]
+  - py-pybind11
+  - py-pycodestyle
+  - py-numpy
+  - py-pyyaml
+  - odc
+  - py-h5py
+  - py-xarray
+  - py-netcdf4
+  - py-cdo
+  - nco
+  packages:
+    all:
+      prefer: ['%gcc@12.2.0']

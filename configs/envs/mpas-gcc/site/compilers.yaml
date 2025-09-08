@@ -1,0 +1,15 @@
+compilers:
+  - compiler:
+      spec: gcc@=12.2.0
+      paths:
+        cc: /mnt/beegfs/jose.aravequia/ispack-1.9.2/spack/opt/spack/linux-rhel8-zen2/gcc-12.2.0/gcc-12.2.0-mxajvnuix37kg5dxz46b32nd6qvnn2ll/bin/gcc
+        cxx: /mnt/beegfs/jose.aravequia/ispack-1.9.2/spack/opt/spack/linux-rhel8-zen2/gcc-12.2.0/gcc-12.2.0-mxajvnuix37kg5dxz46b32nd6qvnn2ll/bin/g++
+        f77: /mnt/beegfs/jose.aravequia/ispack-1.9.2/spack/opt/spack/linux-rhel8-zen2/gcc-12.2.0/gcc-12.2.0-mxajvnuix37kg5dxz46b32nd6qvnn2ll/bin/gfortran
+        fc: /mnt/beegfs/jose.aravequia/ispack-1.9.2/spack/opt/spack/linux-rhel8-zen2/gcc-12.2.0/gcc-12.2.0-mxajvnuix37kg5dxz46b32nd6qvnn2ll/bin/gfortran
+      flags: {}
+      operating_system: rhel8
+      target: x86_64
+      modules:
+      - gcc/12.2.0
+      environment: {}
+      extra_rpaths: []
