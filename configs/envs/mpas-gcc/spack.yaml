@@ -40,6 +40,7 @@ spack:
   - py-netcdf4
   - py-cdo
   - nco
+  - py-matplotlib
   packages:
     all:
       prefer: ['%gcc@12.2.0']
