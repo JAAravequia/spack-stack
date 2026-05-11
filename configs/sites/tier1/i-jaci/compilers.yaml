@@ -1,0 +1,31 @@
+compilers:
+- compiler:
+    spec: intel@2025.0
+    paths:
+      cc: cc
+      cxx: CC
+      f77: ftn
+      fc: ftn
+    flags:
+      cflags: "-gcc-name=/usr/bin/gcc-13"
+      cxxflags: "-gxx-name=/usr/bin/g++-13 -gcc-name=/usr/bin/gcc-13 -static-libstdc++"
+      fflags: "-gcc-name=/usr/bin/gcc-13"
+    operating_system: sles15
+    modules:
+    - PrgEnv-intel/8.6.0
+    - intel/2025.0
+    - craype/2.7.33
+    - libfabric/1.22.0
+    - cray-libsci/24.11.0
+    - craype-network-ofi
+    - cray-mpich/8.1.31
+    - cray-libsci/24.11.0
+    environment:
+      prepend_path:
+        LD_LIBRARY_PATH: '/opt/cray/libfabric/1.22.0/lib64:/opt/cray/pe/libsci/24.11.0/INTEL/2023.2/x86_64/lib:/usr/lib64/gcc/x86_64-suse-linux/12'
+      set:
+        # OpenSUSE on Gaea C6 sets CONFIG_SITE so
+        # Automake-based builds are installed in lib64
+        # which confuses some packages.
+        CONFIG_SITE: ''
+    extra_rpaths: []

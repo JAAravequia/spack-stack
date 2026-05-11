@@ -1,0 +1,16 @@
+packages:
+  all:
+    compiler:: [gcc@12.3.0]
+    providers:
+      mpi:: [cray-mpich@8.1.31]
+  mpi:
+    buildable: False
+  cray-mpich:
+    externals:
+    - spec: cray-mpich@8.1.31
+      prefix: /opt/cray/pe/mpich/8.1.31/ofi/gnu/12.3
+      modules:
+      - craype/2.7.33
+      - craype-network-ofi
+      - cray-mpich/8.1.31
+      - libfabric/1.22.0

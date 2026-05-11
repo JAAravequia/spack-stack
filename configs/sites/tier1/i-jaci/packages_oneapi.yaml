@@ -1,0 +1,41 @@
+packages:
+  all:
+    compiler:: [oneapi@2025.0.4, gcc@13.3.0]
+    providers:
+      mpi:: [cray-mpich@8.1.31]
+### MPI, Python, MKL
+  mpi:
+    buildable: False
+  cray-mpich:
+    buildable: False
+    externals:
+    - spec: cray-mpich@8.1.31%oneapi@2025.0.4 ~wrappers
+      prefix: /opt/cray/pe/mpich/8.1.31/ofi/intel/2022.1
+      modules:
+      - cray-mpich/8.1.31
+      - craype-network-ofi
+  intel-oneapi-runtime:
+    buildable: False
+    externals:
+    - spec: intel-oneapi-runtime@2025.0.4%oneapi@2025.0.4
+      prefix: /p/app/intel-oneapi/2025.0/2025.0 
+  intel-oneapi-mkl:
+    buildable: False
+    externals:
+    - spec: intel-oneapi-mkl@2025.0%oneapi@2025.0.4
+      prefix: /p/app/intel-oneapi/2025.0/
+
+### Modification of common packages
+  bison:
+    require:
+    - '%gcc'
+  ectrans:
+    require::
+    - '@1.2.0 +mkl ~fftw'
+  gsibec:
+    require::
+    - '@1.2.1 ~mkl'
+  py-numpy:
+    require::
+    - '@1.26'
+    - '^openblas'
